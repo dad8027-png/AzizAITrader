@@ -33,6 +33,18 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer cython==0.29.36
 
+      - name: Initialize Android SDK
+        run: |
+          buildozer android debug || true
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          SDKMANAGER=$(find "$SDK" -name sdkmanager -type f | head -n 1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "SDK manager not found"
+            exit 1
+          fi
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses || true
+          "$SDKMANAGER" --sdk_root="$SDK" "build-tools;35.0.0" "platforms;android-33" "platform-tools"
+
       - name: Build APK
         run: buildozer -v android debug
 
