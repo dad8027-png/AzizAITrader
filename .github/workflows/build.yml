@@ -53,3 +53,11 @@ jobs:
         with:
           name: Aziz-AI-Trader-APK
           path: bin/*.apk
+                - name: Install Android SDK packages
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "platforms;android-33" "build-tools;35.0.0"
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses
+
+      - name: Build APK
+        run: buildozer -v android debug
